@@ -1,0 +1,8 @@
+# Sourced by /usr/bin/pinentry before it picks a backend.
+# When working remotely (see ~/.config/agents/remote), a desktop dialog can't be
+# answered, so hide the display and let it fall back to curses/tty on GPG_TTY.
+# Without a terminal, signing then fails immediately instead of hanging.
+if [[ -e "$HOME/.config/agents/remote" ]]; then
+	unset DISPLAY WAYLAND_DISPLAY
+	XDG_SESSION_TYPE=tty
+fi

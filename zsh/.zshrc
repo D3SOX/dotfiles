@@ -113,6 +113,9 @@ fi
 # rpak completions (also used for flatpak, which is aliased to rpak)
 (( $+commands[rpak] )) && source <(rpak completion zsh)
 
+# Let terminal pinentry (used when remote) prompt in this terminal.
+export GPG_TTY=$TTY
+
 # Use beam shape cursor on startup.
 echo -ne '\e[5 q'
 
