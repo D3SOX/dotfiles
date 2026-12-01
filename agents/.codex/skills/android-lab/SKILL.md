@@ -1,6 +1,6 @@
 ---
 name: android-lab
-description: Build and test Android apps on this machine's physical Pixel and Android emulators. Use for APK installation, ADB inspection, device lifecycle checks, or API-version coverage.
+description: Build and test Android apps on the physical Pixel and this machine's Android emulators. Use for APK installation, ADB inspection, device lifecycle checks, or API-version coverage.
 ---
 
 # Android lab
@@ -29,17 +29,16 @@ Set `ANDROID_SERIAL` to your locked device for connected tasks such as `connecte
 
 ## Physical Pixel
 
-The Pixel 8 Pro runs LineageOS (Android 17 on 2026-11-23; read `ro.build.version.release` for the current one) and is rooted with APatch, so `adb shell su -c CMD` works. Root-dependent tools are fine when they help the task.
+The Pixel 8 Pro runs official LineageOS with self-installed microG (Android 17 on 2026-12-01; read `ro.build.version.release` for the current one) and is rooted with KernelSU Next, so `adb shell su -c CMD` works. Root-dependent tools are fine when they help the task.
 
-USB through the laptop is faster and more reliable for APK transfers, so check it first:
+USB is faster and more reliable for APK transfers than the network. The user plugs the Pixel into the machine they sit at, so check USB there first:
 
-```bash
-ssh -o BatchMode=yes -o ConnectTimeout=5 nico-laptop '/usr/bin/adb devices -l'
-```
+- Without the remote flag (see AGENTS.md), run `adb devices -l` here. If `PIXEL_USB_SERIAL` is listed as `device`, use it with `adb -s PIXEL_USB_SERIAL`.
+- With the remote flag, run `ssh -o BatchMode=yes -o ConnectTimeout=5 nico-laptop '/usr/bin/adb devices -l'`. If `PIXEL_USB_SERIAL` is listed as `device`, use the [laptop USB workflow](references/pixel-laptop-usb.md).
 
-If `PIXEL_USB_SERIAL` is listed as `device`, use the [laptop USB workflow](references/pixel-laptop-usb.md). Otherwise try `adb connect PIXEL_ADB_ADDRESS` over Tailscale. Port `5555` works only when TCP ADB is enabled, which the user does with the action of the phone's ADB over Network Toggle module; Wireless debugging uses a changing port the user must supply. If neither route works and the task needs the physical Pixel, ask the user with your question tool to plug it into the laptop, and continue emulator work meanwhile.
+Otherwise try `adb connect PIXEL_ADB_ADDRESS` over Tailscale. Port `5555` works only when TCP ADB is enabled, which the user does with the action of the phone's ADB over Network Toggle module; Wireless debugging uses a changing port the user must supply. If neither route works and the task needs the physical Pixel, ask the user with your question tool to plug it into the machine they sit at (the laptop with the remote flag, this one without), and continue emulator work meanwhile.
 
-On either route:
+On every route:
 
 - Run `am get-current-user` before installing. Install and launch only for Android user 0, never another user such as the Private space (user 10): `install --user 0 -r PATH_TO_APK`, then `am start --user 0 -n "$LAUNCH_COMPONENT"`.
 - CorePatch (in the Vector Xposed framework) disables signature checks, so debug and release builds install over each other without losing data; verified on Android 17 on 2026-11-23. If an install fails with a signature mismatch anyway, check that `adb shell su -c "/data/adb/lspd/cli modules ls"` lists `com.coderstory.toolkit` as enabled, and ask the user before uninstalling the app or clearing its data.
