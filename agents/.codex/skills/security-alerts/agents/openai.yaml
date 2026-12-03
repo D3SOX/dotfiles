@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security alerts"
+  short_description: "Fix real GitHub security alerts and dismiss the rest with a reason"
+  default_prompt: "Use $security-alerts to check this repo's open GitHub security alerts, fix the ones that are real for the project, and dismiss the others with a written reason."
