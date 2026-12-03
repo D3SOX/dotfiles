@@ -32,8 +32,8 @@ approved text is what gets posted.
 Apply this format to top-level PR and issue comments, inline review comments,
 replies to bots or reviewers, and written explanations used before resolving or
 dismissing feedback. Do not add it to PR descriptions, issue bodies when
-creating issues, commit messages, or text the user explicitly asked to post
-verbatim without attribution.
+creating issues, commit messages, security alert dismissal comments, or text
+the user explicitly asked to post verbatim without attribution.
 
 Write the comment itself in a direct style:
 
