@@ -94,7 +94,9 @@ source ~/.bindings.zsh
 source ~/.aliases.zsh
 
 # Plugins
-source /usr/share/zsh/plugins/zsh-fzf-plugin/fzf.plugin.zsh
+# fzf key bindings and completion (Ctrl-T, Ctrl-R, Alt-C, **<Tab>)
+source <(fzf --zsh)
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 source /usr/share/zsh/plugins/fzf-tab-git/fzf-tab.plugin.zsh
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
 source /usr/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
