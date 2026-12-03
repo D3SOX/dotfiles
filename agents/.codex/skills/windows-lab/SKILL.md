@@ -1,6 +1,6 @@
 ---
 name: windows-lab
-description: Test and debug Windows desktop apps in this machine's local Windows Docker VM. Use for Windows executables, installers, native desktop interactions, startup/shutdown checks, or Windows-specific failures.
+description: Test and debug Windows desktop apps in this machine's local Windows VM container. Use for Windows executables, installers, native desktop interactions, startup/shutdown checks, or Windows-specific failures.
 ---
 
 # Windows lab
@@ -11,7 +11,7 @@ Read the target repository's instructions and identify the intended source and b
 
 | Resource | Local value |
 |---|---|
-| Docker image / container | `dockurr/windows` / `windows` |
+| Image / container | `dockurr/windows` / `windows`, rootless Podman behind the `docker` command |
 | Compose configuration | `/run/media/nico/200GB_DATA/windows-vm/compose.yml` |
 | Guest | Windows 11 Pro; account from Compose `USERNAME` |
 | Configured resources | 8 GB RAM, 18 vCPUs, 150 GB guest disk |
@@ -52,7 +52,7 @@ python $H --command 'Get-CimInstance Win32_OperatingSystem | Select-Object Capti
 python $H --script /absolute/host/path/check.ps1 --timeout 300
 ```
 
-`--wait-ready SECONDS` retries until the guest runs commands, which takes several minutes after `docker start`, and prints `READY`. Docker's start message, the console and an open SSH port do not mean the guest is ready. `--script` runs a host file's contents; it does not upload the file. `--forward PORT` forwards host `127.0.0.1:PORT` to the guest's loopback port until you kill it, for example for a `--remote-debugging-port`.
+`--wait-ready SECONDS` retries until the guest runs commands, which takes several minutes after `docker start`, and prints `READY`. The start message, the console and an open SSH port do not mean the guest is ready. `--script` runs a host file's contents; it does not upload the file. `--forward PORT` forwards host `127.0.0.1:PORT` to the guest's loopback port until you kill it, for example for a `--remote-debugging-port`.
 
 The helper returns PowerShell's exit code, or 124 on timeout (default 120 seconds). A timeout does not stop the guest job or prove a crash: inspect its process before retrying a mutation. For native programs, check `$LASTEXITCODE` and `exit` with it when it must decide the result.
 

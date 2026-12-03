@@ -4,7 +4,7 @@
 
 | Item | Local setup |
 |---|---|
-| Docker container | `macos` |
+| Container | `macos`, rootless Podman behind the `docker` command |
 | Guest console | `http://127.0.0.1:8006` on the agent host |
 | SSH | `builder@127.0.0.1`, port `2223`, through the control socket `/tmp/apple-lab-ssh` |
 | Guest | Intel, macOS 15.7.9, Xcode 26.2 (checked 2026-11-23) |

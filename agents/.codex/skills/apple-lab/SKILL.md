@@ -1,6 +1,6 @@
 ---
 name: apple-lab
-description: Build and test macOS, iOS and iPadOS apps using the local macOS Docker VM, Xcode simulators, and the physical iPad connected through nico-laptop. Use for macOS app, CLI or packaging checks, IPA preparation, native tests, WebView inspection, lifecycle checks, or physical acceptance checks.
+description: Build and test macOS, iOS and iPadOS apps using the local macOS VM container, Xcode simulators, and the physical iPad connected through nico-laptop. Use for macOS app, CLI or packaging checks, IPA preparation, native tests, WebView inspection, lifecycle checks, or physical acceptance checks.
 ---
 
 # Apple lab
