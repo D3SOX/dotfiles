@@ -49,6 +49,8 @@ export GOPATH="$XDG_DATA_HOME/go"
 export GOBIN="$GOPATH/bin"
 # bat theme
 export BAT_THEME="TwoDark"
+# Docker-API clients (docker-compose, testcontainers, ddev) use rootless Podman
+export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$UID}/podman/podman.sock"
 
 # Agent shells (started via agent-run): pass unmatched globs through and split
 # unquoted variables like bash, since agents write bash-style commands.
