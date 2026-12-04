@@ -1,0 +1,16 @@
+This skill includes material derived from the crowdin/skills repository.
+
+Source:
+- Repository: crowdin/skills
+- Path: skills/glossary-terms-extraction/
+- Commit: 28e444b8b5e2c4b4c286c9ff4a2fcc13b266f790
+
+Copyright (c) Crowdin
+
+Licensed under the MIT License.
+See LICENSE.txt in this directory.
+
+Modifications:
+- Narrowed the trigger description to requests that name Crowdin.
+- Removed references to the i18n-setup skill, which this collection leaves out.
+- Removed the evals.

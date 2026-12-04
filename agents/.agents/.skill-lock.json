@@ -6,9 +6,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/capawesome-team/skills.git",
       "skillPath": "skills/capacitor-plugins/SKILL.md",
-      "skillFolderHash": "9883b165d619a3110f28172aca7cf88972d5c25f",
+      "skillFolderHash": "2bfa6fea3c717ea19730a7098727cb063894cdf6",
       "installedAt": "2026-09-07T16:10:33.602Z",
-      "updatedAt": "2026-11-13T22:42:32.576Z"
+      "updatedAt": "2026-11-26T11:14:13.046Z",
+      "commit": "847d536b4b6b09a8c575b607beaacd864a5ca81e"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -28,6 +29,16 @@
       "pluginName": "example-skills",
       "installedAt": "2026-10-14T20:32:23.883Z",
       "updatedAt": "2026-10-14T20:32:23.883Z"
+    },
+    "crowdin-api-client": {
+      "source": "crowdin/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/crowdin/skills.git",
+      "commit": "28e444b8b5e2c4b4c286c9ff4a2fcc13b266f790",
+      "skillPath": "skills/crowdin-api-client/SKILL.md",
+      "skillFolderHash": "bd50e1448bd9ddab08c614777d865ca008f9e9c1",
+      "installedAt": "2026-12-04T10:10:25.728Z",
+      "updatedAt": "2026-12-04T10:10:25.728Z"
     }
   },
   "dismissed": {
