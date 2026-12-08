@@ -48,9 +48,11 @@ one appears.
    smallest change that works. Fix the case that happened and verified copies
    of the same bug, not every case that could happen.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes. Full send
-   counts as a request to push. If the loop ends stuck without an open blocker,
-   continue and give the dispute in the report; with an open blocker, ask.
+3. **Get feedback** (opt-in). Skip this step unless the user asked for a Sol
+   loop (e.g. "full send with sol loop"). If they did, use the `sol-loop` skill
+   to verify changes. Full send counts as a request to push. If the loop ends
+   stuck without an open blocker, continue and give the dispute in the report;
+   with an open blocker, ask.
 4. **File the PR** with the `file-pr` skill. Add one short line to the
    description that says how you proved the change.
 5. **Babysit the PR** with the `babysit` skill. Fix real findings and CI

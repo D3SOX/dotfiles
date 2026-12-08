@@ -40,16 +40,16 @@ Before round 1:
 
 Inside a T3 thread:
 
-- Call `orchestrator_capabilities` and pick the newest Sol model on the `codex` provider, unless the user named a version. Don't hardcode an ID. Record the provider, model, and effort.
+- Call `orchestrator_capabilities` and pick the newest Sol model on the `codex` provider, skipping `gpt-6.2-sol` (use `gpt-6.1-sol` until a newer Sol is out), unless the user named a version. Record the provider, model, and effort.
 - Start each round with `delegate_task`: `role: "review"`, `isolation: "shared"`, `mode: "async"`, `options: {"reasoningEffort": "high"}`. Use `xhigh` for rounds that review risky changes.
 - Use a fresh `delegate_task` each round, with `clientRequestId` set to `sol-loop-<branch>-r<round>`. Keep that ID stable across retries of the same round. Carry context in the ledger instead of in Sol's previous conversation. Don't use `t3_thread_send`, `create_threads`, or `t3_thread_launch` for reviews.
 - Keep the `taskId` and end the turn. The completion notification will wake you. Don't poll it or start a second reviewer.
 - If `codex` fails because of usage limits, retry the round once on `codex_second`, but only if it lists a Sol model.
 
-Outside T3, run the Codex CLI read-only. It uses the model from `~/.codex/config.toml`:
+Outside T3, run the Codex CLI read-only. Pass the model with `-m`, picked by the same rule, because `~/.codex/config.toml` may default to `gpt-6.2-sol`:
 
 ```sh
-codex exec -s read-only -c model_reasoning_effort=high --ephemeral \
+codex exec -s read-only -m <model> -c model_reasoning_effort=high --ephemeral \
   -o "$TMPDIR/sol-r<round>.md" - < "$TMPDIR/sol-prompt-r<round>.md" 2> "$TMPDIR/sol-r<round>.log"
 ```
 
