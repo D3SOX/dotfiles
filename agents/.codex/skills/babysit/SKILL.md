@@ -19,7 +19,7 @@ Stop when required CI and review bots pass on the latest commit, actionable revi
 Rules:
 - Before ending any turn, list the PR's unresolved review threads and resolve each bot thread whose last comment is your reply.
 - On PRs in repos I don't maintain, only watch and report. Don't push, reply, or resolve threads there.
-- Do not let review feedback expand the PR beyond the user's original goal. Address real shortcomings, but avoid scope creep.
+- Do not let review feedback expand the PR beyond the user's original goal. Address real shortcomings, but avoid scope creep. Prove each fix before pushing, and add a test for a finding only when it meets the bar for permanent tests in your instructions.
 - Bundle follow-up changes and review fixes into one push when review bots are not rate-limited. Before pushing, check for a new review from a review bot and include its fixes in the same push.
 - Only the thread that owns the PR watches it. Delegated child tasks (Sol rounds, reviewers, any `delegate_task` child) never call `watch_pull_request`.
 - Outside T3 Code, delegate mechanical steps (polling CI, fetching failed job logs, collecting new bot comments) to a subagent that returns a short summary. Keep triage, fixes, and review replies in the main thread, which knows the context behind the change.

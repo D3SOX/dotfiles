@@ -53,8 +53,7 @@ one appears.
    to verify changes. Full send counts as a request to push. If the loop ends
    stuck without an open blocker, continue and give the dispute in the report;
    with an open blocker, ask.
-4. **File the PR** with the `file-pr` skill. Add one short line to the
-   description that says how you proved the change.
+4. **File the PR** with the `file-pr` skill.
 5. **Babysit the PR** with the `babysit` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Merge** when the merge gate passes, then delete the PR's remote branch
@@ -76,8 +75,8 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
+- Write a test that fails without the fix, when the repo has a test setup.
+  Keep it only if it meets the bar for permanent tests in your instructions.
 - For UI and runtime behavior, build the app and look at the change, using the
   lab skills where they apply. Green mocked tests do not prove that the user
   experience works. Attach screenshots to the PR when they help.

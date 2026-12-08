@@ -15,9 +15,10 @@ note callout:
 Actual comment starts here.
 ```
 
-Keep the two trailing spaces after `[!NOTE]`. Use the public model name the
-harness reports for the model that wrote the comment. If the harness does not
-expose a model name, use the harness name. Do not guess.
+Keep the two trailing spaces after `[!NOTE]`. Use the readable name the
+harness or runtime info reports for the model that wrote the comment, even when
+you don't recognize it. If the harness does not expose a model name, use the
+harness name. Never guess or substitute another model's name.
 
 Before posting, check the entire comment, including quoted text and
 attachments, for secrets and private details.

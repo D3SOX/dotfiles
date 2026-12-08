@@ -60,6 +60,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 
 - Validate with checking commands like `bun run typecheck`, `bun run lint`, and tests. Don't run builds just to check that code compiles; build when tests, a reproduction, device or lab testing, or proof of a change needs the artifact.
 - Don't run dev server commands (e.g., `bun run dev`).
+- Proving a fix doesn't need a permanent test: a test that fails before the fix and passes after is proof even if you delete it afterwards. Commit a new test only when the repo's testing rules call for it, or, without such rules, when it guards a realistic regression that types, lint, and existing tests miss.
 
 ### Shared machine
 

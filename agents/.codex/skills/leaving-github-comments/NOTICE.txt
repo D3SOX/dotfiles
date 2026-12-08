@@ -3,7 +3,7 @@ This skill includes material derived from the t3dotgg/tstack repository.
 Source:
 - Repository: t3dotgg/tstack
 - Path: skills/leaving-pr-comments/SKILL.md
-- Commit: 7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd
+- Commit: 1a1d7b076a633d31a33b2f3b984b7f9a9351246d
 
 Copyright (c) 2026 Theo Browne
 

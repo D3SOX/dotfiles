@@ -10,7 +10,7 @@ Have GPT Sol review your changes in a loop, before or after opening a PR. You ow
 
 - 3 rounds. Round 1 reviews the full change. Later rounds review only what changed since the previous round, plus findings that are still open.
 - Extend to 5 rounds only while a blocker or should finding stays open with evidence and involves security, permissions, auth, data loss, migrations, or state/concurrency. Also extend if the user asks.
-- Stop early when Sol approves or a round returns only nits. Declined nits and comment-, doc-, or format-only fixes don't need another round.
+- Stop early when Sol approves or a round returns only nits. Declined nits, comment-, doc-, or format-only fixes, and deleted or trimmed tests don't need another round.
 - One reviewer at a time. Never run rounds in parallel, and never edit scoped files while a round is running, because Sol reads the same checkout.
 - Don't push during the loop.
 
@@ -29,8 +29,8 @@ Before round 1:
 
 ## Rules for findings
 
-- Verify every finding and its severity against the source yourself. Another code path, a rare case, or a small cost is a nit, whatever label Sol gave it.
-- Agree: make the smallest fix. Prefer deleting or narrowing code over adding a lock, cache, helper, or option. Fix the case that happened. Add one focused test that fails without the fix, but only if the intent needs it.
+- Verify every finding and its severity against the source yourself. Another code path, a rare case, a small cost, or a bare request for a test is a nit, whatever label Sol gave it.
+- Agree: make the smallest fix. Prefer deleting or narrowing code over adding a lock, cache, helper, or option. Fix the case that happened and prove the fix. Keep a new test only if it meets the bar for permanent tests in your instructions, never for a nit.
 - Disagree: explain why, with evidence (file:line, a test, or output).
 - Decline in one line: nits, style, extra docs or comments, speculative hardening, refactors of untouched code, and issues that predate the change. List them as follow-ups instead of fixing them.
 - After each round of fixes, rerun the checks and `git diff --shortstat <base>`. If the reviews made the diff bigger, cut it back before the next round.
@@ -68,7 +68,9 @@ Intent: <intent>  Out of scope: <scope>  Checks: <results>
 Diff: git diff <base> [-- <paths>]; read untracked files from git status --short.
 Read the surrounding code. Find bugs, broken callers, and mismatches with the intent.
 Skip style unless it hides a bug. Hold the change to the smallest that meets the intent,
-and flag code, tests, or guards the intent doesn't need.
+and flag code, guards, or low-value or redundant tests the intent doesn't need
+(say whether to delete, trim, or fold them). Ask for a test only when you name the
+realistic regression it would catch and why existing checks miss it.
 Severity: blocker = the intended case is wrong. should = a real bug that callers will hit,
 within the intent. nit = everything else, including other paths, rare cases, small
 performance costs, and extra compatibility.
