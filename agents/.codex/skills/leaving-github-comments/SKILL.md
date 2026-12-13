@@ -45,14 +45,19 @@ Write the comment itself in a direct style:
 
 Preview the final Markdown before posting so quoting and blank lines render as
 shown. After posting, verify that GitHub returned the comment or review URL.
-Resolve a review thread only after its response was posted successfully. When
-babysitting, follow the `babysit` skill's rules for which threads to resolve.
+Resolve a review thread only after its response was posted successfully.
 
 ## Replying to review threads
 
 - Never start, create, submit, or leave a pending GitHub review when replying
   to an existing PR review thread.
 - Do not use review-reply mutations that create draft review comments.
+- A bot's thread you answer ends resolved, whether or not you are babysitting.
+  Resolve it in the same step as the reply: `pull_request_respond` with
+  `resolved: true` in T3 Code, otherwise the `resolveReviewThread` mutation,
+  since the REST reply endpoint cannot resolve. Leave a human reviewer's
+  thread open unless you fixed what they asked, and leave any thread open that
+  needs the user's decision. The `babysit` skill has the remaining rules.
 - After replying, verify that the PR has zero reviews with state `PENDING`.
 - If an accidental pending review exists, delete it without submitting it after
   confirming it contains no unrelated user comments.
