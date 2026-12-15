@@ -1,13 +1,14 @@
 ---
 name: dependabot
-description: Validate and fix open Dependabot updates, then merge them together in one push to the default branch. Use when the user says "dependabot" or asks to land the open Dependabot PRs, not for configuring dependabot.yml.
+description: Validate and fix open Dependabot and other dependency update PRs, then merge them together in one push to the default branch. Use when the user says "dependabot" or asks to land the open dependency update PRs, not for configuring dependabot.yml.
 ---
 
 # Dependabot
 
-Find all open Dependabot PRs. Check for breaking changes, apply any required
-migrations or fixes, and merge the validated batch into the default branch
-with one push.
+Find all open dependency update PRs: Dependabot's, other bots', and those the
+repo's update workflows open, even under the user's account. Check for breaking
+changes, apply any required migrations or fixes, and merge the validated batch
+into the default branch with one push.
 
 - Start from the latest remote default branch and merge the PR heads locally,
   preserving ancestry so GitHub marks the PRs merged. Report PRs targeting

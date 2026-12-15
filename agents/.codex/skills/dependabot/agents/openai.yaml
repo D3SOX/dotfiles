@@ -1,4 +1,4 @@
 interface:
   display_name: "Dependabot"
-  short_description: "Validate Dependabot updates and push one batch directly"
-  default_prompt: "Use $dependabot to validate all open Dependabot PRs, apply required migrations and fixes, and push them together directly to the default branch once."
+  short_description: "Validate dependency update PRs and push one batch directly"
+  default_prompt: "Use $dependabot to validate all open Dependabot and other dependency update PRs, apply required migrations and fixes, and push them together directly to the default branch once."
