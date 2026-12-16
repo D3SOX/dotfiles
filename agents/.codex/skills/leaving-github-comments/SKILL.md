@@ -40,7 +40,7 @@ Write the comment itself in a direct style:
 
 - Lead with the conclusion.
 - Cite the relevant code, behavior, check, or reproduction.
-- Keep it concise and avoid filler, canned thanks, or status narration.
+- Keep it concise and avoid filler or status narration.
 - Distinguish verified facts from judgment.
 
 Preview the final Markdown before posting so quoting and blank lines render as
