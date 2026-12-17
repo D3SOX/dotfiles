@@ -5,28 +5,30 @@ description: >-
   fixing CI in a loop. Use when the user asks to babysit, watch, or monitor a PR.
 ---
 # Babysit PR
-Your job is to get this PR to a merge-ready state.
 
-Check PR status, comments, and latest CI and resolve any issues until the PR is ready to merge.
+Get the PR to a merge-ready state: check its status, comments, and latest CI, and resolve issues until it is ready.
 
-1. Merge conflicts: Update the branch from its base only when it conflicts with the base or a required check needs the newer base. Follow the calling skill's rebase rules; without one, merge the base in instead of rebasing. Intelligently resolve any merge conflicts, preserving the intent and correctness of changes on your branch and the base branch. If intents conflict, abort the merge and ask for clarification. If an overlapping PR makes this one obsolete, stop monitoring, report it to the user, and ask before closing the PR unless closure was explicitly authorized.
-2. Comments: Act on every thread whose last comment is not your reply, resolved or not, since bots reply to threads you already resolved. Read each comment body in full, except collapsed `<details>` blocks, and never cut it with `head` or `tail`; bots put the request between their analysis and their footer. Beyond the body, read only the minimum location/URL needed to act on it, not the entire JSON output or other unnecessary payload data. Verify each bot finding against the source before acting on it, and fix real ones. If feedback is not worth addressing, reply with a written reason. Use the `leaving-github-comments` skill for every reply.
-   Every bot thread you answer ends resolved, including outdated threads: resolve a fixed thread after pushing the fix and replying with the commit, and a dismissed one right after the reply. Resolve in the same step as the reply (`pull_request_respond` with `resolved: true`, or the `resolveReviewThread` mutation outside T3 Code). Some bots such as CodeRabbit resolve their own threads, while others such as Codex never do, so don't take resolved threads as a sign that yours are done. Resolve a human reviewer's thread only after fixing what they asked; if you disagree, reply and leave it open. Leave a thread open when it needs the user's decision, and say so in your report.
-3. CI: Fix CI failures, including flaky tests and failures unrelated to the change. Fix them in this PR unless the project's instructions send such fixes elsewhere, such as straight to the default branch. For a failure that seems unrelated, first check whether the branch is behind its base, since another PR may have fixed it. Rerun infrastructure failures you cannot fix. Never weaken CI checks or workflows just to make failures pass; report that case instead.
+1. **Conflicts:** Update the branch from its base only when it conflicts or a required check needs the newer base. Follow the calling skill's rebase rules; without one, merge the base in instead of rebasing. Resolve conflicts preserving the intent and correctness of both sides; if intents conflict, abort the merge and ask. If an overlapping PR makes this one obsolete, stop monitoring, report it, and ask before closing the PR unless closure was explicitly authorized.
+2. **Comments:** Act on every thread whose last comment is not your reply, resolved or not, since bots reply to threads you already resolved.
+   - Read each comment body in full and never cut it with `head` or `tail`; bots put the request between their analysis and their footer. Skip collapsed `<details>` blocks, such as walkthroughs and review bots' "Prompt for AI Agents" sections, which only repeat the visible finding. Beyond the body, read only the location or URL you need, not the whole JSON payload.
+   - Verify each bot finding against the source and fix real ones. Reply with a written reason to feedback not worth addressing. Use `leaving-github-comments` for every reply.
+   - Every bot thread you answer ends resolved, including outdated ones: a fixed thread after pushing the fix and replying with the commit, a dismissed one right after the reply. Resolve in the same step as the reply (`pull_request_respond` with `resolved: true`, or the `resolveReviewThread` mutation outside T3 Code). Some bots (CodeRabbit) resolve their own threads and others (Codex) never do, so resolved threads don't mean yours are done.
+   - Resolve a human reviewer's thread only after fixing what they asked; if you disagree, reply and leave it open. Leave a thread open when it needs the user's decision, and say so in your report.
+3. **CI:** Fix failures, including flaky tests and failures unrelated to the change, in this PR unless the project's instructions send such fixes elsewhere (e.g. straight to the default branch). For a seemingly unrelated failure, first check whether the branch is behind its base, since another PR may have fixed it. Rerun infrastructure failures you cannot fix. Never weaken CI checks or workflows to make failures pass; report that instead.
 
-Stop when required CI and review bots pass on the latest commit, actionable review feedback is handled, every bot thread you answered is resolved, and the PR has no merge conflicts.
+Stop when required CI and review bots pass on the latest commit, actionable feedback is handled, every bot thread you answered is resolved, and the PR has no conflicts.
 
 Rules:
-- Before ending any turn, list the PR's unresolved review threads and resolve each bot thread whose last comment is your reply.
-- On PRs in repos I don't maintain, only watch and report. Don't push, reply, or resolve threads there.
-- Do not let review feedback expand the PR beyond the user's original goal. Address real shortcomings, but avoid scope creep. Prove each fix before pushing, and add a test for a finding only when it meets the bar for permanent tests in your instructions.
-- Bundle follow-up changes and review fixes into one push when review bots are not rate-limited. Before pushing, check for a new review from a review bot and include its fixes in the same push.
-- Only the thread that owns the PR watches it. Delegated child tasks (Sol rounds, reviewers, any `delegate_task` child) never call `watch_pull_request`.
-- Outside T3 Code, delegate mechanical steps (polling CI, fetching failed job logs, collecting new bot comments) to a subagent that returns a short summary. Keep triage, fixes, and review replies in the main thread, which knows the context behind the change.
+- Before ending any turn, list the PR's unresolved threads and resolve each bot thread whose last comment is your reply.
+- In repos I don't maintain, only watch and report. Don't push, reply, or resolve threads there.
+- Keep the PR within the user's original goal: address real shortcomings, avoid scope creep. Prove each fix before pushing, and add a test for a finding only when it meets the bar for permanent tests in your instructions.
+- Bundle follow-up changes and review fixes into one push when review bots are not rate-limited. Before pushing, check for a new bot review and include its fixes.
+- Only the thread that owns the PR watches it. Delegated children (Sol rounds, reviewers, any `delegate_task` child) never call `watch_pull_request`.
+- Outside T3 Code, delegate mechanical steps (polling CI, fetching failed job logs, collecting new bot comments) to a subagent that returns a short summary. Keep triage, fixes, and replies in the main thread.
 - When an event needs no action, end the turn without a message. Never post or say "still waiting".
-- If `gh pr view` or `gh pr checks` fails because the GraphQL rate limit is used up, use the separate REST limit: `gh api repos/<owner>/<repo>/pulls/<n>` for the PR and `gh api repos/<owner>/<repo>/commits/<sha>/check-runs` for checks.
+- If `gh pr view` or `gh pr checks` hits the GraphQL rate limit, use REST: `gh api repos/<owner>/<repo>/pulls/<n>` and `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
 
 CodeRabbit:
-- Never trigger a CodeRabbit review via comment. The user's external tool manages the rate limit queue and automatically sends a message to this thread when the review is available.
-- When the repository's "Wait for other bots" setting is on, that tool holds the PR while other bots' review threads are unresolved. An answered but unresolved thread then means CodeRabbit never reviews the PR, so waiting for its review alone never finishes.
-- Do not push commits while a CodeRabbit review is running; wait for it to finish first.
+- Never trigger a CodeRabbit review via comment. My `D3SOX/coderabbit-review-queue` tool queues CodeRabbit reviews around its rate limit; your PR watch picks up the review when it lands. Other review bots don't go through it.
+- With the repo's "Wait for other bots" setting on, `coderabbit-review-queue` holds the PR while other bots' threads are unresolved, so an answered but unresolved thread means CodeRabbit never reviews.
+- Don't push while a CodeRabbit review is running.

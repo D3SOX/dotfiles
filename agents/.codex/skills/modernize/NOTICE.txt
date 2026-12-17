@@ -3,7 +3,7 @@ This skill includes material derived from the t3dotgg/tstack repository.
 Source:
 - Repository: t3dotgg/tstack
 - Path: skills/modernize/SKILL.md
-- Commit: 7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd
+- Commit: b4260d887cf22bd26617cdf86847138577d46414
 
 Copyright (c) 2026 Theo Browne
 
