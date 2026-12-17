@@ -12,7 +12,7 @@ if [[ "${1:-}" == --passphrase-file ]]; then
   gpg_args+=(--batch --passphrase-file "$2")
 elif [[ ! -t 0 || ! -t 1 ]]; then
   echo "gpg-unlock needs an interactive terminal or --passphrase-file FILE." >&2
-  echo "Over SSH, run: ssh -t home-desktop gpg-unlock" >&2
+  echo "Over SSH, run: ssh -t $(uname -n) gpg-unlock" >&2
   exit 2
 else
   export GPG_TTY="$(tty)"
