@@ -9,7 +9,6 @@
     "commit": "",
     "pr": ""
   },
-  "includeCoAuthoredBy": false,
   "model": "opus",
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
@@ -18,7 +17,8 @@
     "plugin-authoring": "user-invocable-only",
     "schedule": "user-invocable-only",
     "security-review": "user-invocable-only",
-    "init": "user-invocable-only"
+    "init": "user-invocable-only",
+    "reverse-engineer-anything": "off"
   },
   "enabledPlugins": {
     "cloudflare@cloudflare": false,
@@ -38,7 +38,6 @@
       }
     }
   },
-  "effortLevel": "medium",
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
