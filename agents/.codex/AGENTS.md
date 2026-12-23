@@ -24,7 +24,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 ## Communication
 
 - When you need me to act or answer before you can continue (e.g., sign in, enter a device or pairing code, provide a password or token, confirm on a device, make a decision), ask with your question or secret tool, not in plain text. I don't see text from a running agent, so a plain-text request goes unnoticed. Put the link and code in the question itself. If a code expires before I answer, ask again the same way with a fresh one. Without such a tool, end your turn with the request.
-- Keep explanations, plans, findings, and summaries in the conversation thread. Do not create Markdown reports or other write-up files in my projects unless I explicitly ask for a file. Keep thread updates concise; update existing project documentation when the task requires it.
+- Keep explanations, plans, findings, and summaries in the conversation thread. Do not create Markdown reports or other write-up files in my projects unless I explicitly ask for a file. Update existing project documentation when the task requires it.
 - In messages to me, write every reference to an issue, PR or merge request, discussion, commit, or branch as a Markdown link to its page on the remote's web host (GitHub, GitLab, Codeberg, AUR cgit, and so on), using that host's URL scheme. On GitHub: `[#123](https://github.com/<owner>/<repo>/pull/123)` (right path for the type), `` [`abc1234`](https://github.com/<owner>/<repo>/commit/<full-sha>) ``, and `` [`name`](https://github.com/<owner>/<repo>/commits/<name>) ``. Get the host, owner, and repo from the remote. Leave refs that only exist locally as code and say they are unpushed.
 - Ask me with your question tool before posting screenshots, recordings, or other captures that could show my personal data (from my physical devices, desktop, or signed-in accounts) anywhere public or external, such as PRs, issues, comments, or releases. Captures of emulators, VMs, or test accounts with only test data are fine.
 - Before drafting or posting any GitHub comment on my behalf, including `gh issue close --comment` and review replies, load the `leaving-github-comments` skill.
@@ -50,7 +50,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 
 ## Tools and services
 
-- Use the gh CLI for GitHub and the glab CLI for GitLab, never curl or similar.
+- For pull requests, use T3 Code's tools when you have them. Otherwise use the gh CLI for GitHub and the glab CLI for GitLab, never curl or similar.
 - When interacting with Cloudflare, use the cf CLI unless the project has a Wrangler configuration file.
 - When website access or browser automation fails through the preferred tool, retry with `agent-browser` before concluding that the page is unavailable.
 
@@ -59,7 +59,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 ### Validation
 
 - Validate with checking commands like `bun run typecheck`, `bun run lint`, and tests. Don't run builds just to check that code compiles; build when tests, a reproduction, device or lab testing, or proof of a change needs the artifact.
-- Don't run dev server commands (e.g., `bun run dev`).
+- Run the tests for what you changed once, and the full suite once at the end. Don't re-run passing tests or benchmark unless I ask. For hard-to-reproduce bugs and risky changes such as migrations, check as much as you need.
 - Proving a fix doesn't need a permanent test: a test that fails before the fix and passes after is proof even if you delete it afterwards. Commit a new test only when the repo's testing rules call for it, or, without such rules, when it guards a realistic regression that types, lint, and existing tests miss.
 
 ### Shared machine

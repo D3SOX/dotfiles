@@ -24,7 +24,7 @@ Rules:
 - Keep the PR within the user's original goal: address real shortcomings, avoid scope creep. Prove each fix before pushing, and add a test for a finding only when it meets the bar for permanent tests in your instructions.
 - Bundle follow-up changes and review fixes into one push when review bots are not rate-limited. Before pushing, check for a new bot review and include its fixes.
 - Only the thread that owns the PR watches it. Delegated children (Sol rounds, reviewers, any `delegate_task` child) never call `watch_pull_request`.
-- Outside T3 Code, delegate mechanical steps (polling CI, fetching failed job logs, collecting new bot comments) to a subagent that returns a short summary. Keep triage, fixes, and replies in the main thread.
+- Outside T3 Code, wait for checks with `gh pr checks <n> --watch` in the background.
 - When an event needs no action, end the turn without a message. Never post or say "still waiting".
 - If `gh pr view` or `gh pr checks` hits the GraphQL rate limit, use REST: `gh api repos/<owner>/<repo>/pulls/<n>` and `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
 

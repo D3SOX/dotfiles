@@ -20,7 +20,6 @@ invoked a skill that grants it (such as `upstream-merge`).
   not rules on how to test (the right command, fixture, or check). If a
   preferred method cannot prove the change, use a gated one. List the method
   in the report.
-- Never run dev server commands (e.g. `bun run dev`), even for proof.
 
 The test permission covers only this task's tests. It grants nothing listed
 under "Asking the user" and does not bypass harness or system approval

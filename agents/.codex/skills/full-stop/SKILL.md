@@ -7,8 +7,8 @@ description: Trigger this if the user says 'full stop', even as a closing "Full 
 
 Do the same work as [full-send](../full-send/SKILL.md), but stop with the PR
 ready for the user to merge. Follow its steps, proof, review, and babysitting.
-A "full stop" request grants its permissions, including the test permission
-and the dev server ban, except merging. The rules below take precedence.
+A "full stop" request grants its permissions, including the test permission,
+except merging. The rules below take precedence.
 
 ## No merging
 
