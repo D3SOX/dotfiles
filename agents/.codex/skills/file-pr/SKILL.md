@@ -4,7 +4,7 @@ description: Use when creating, filing, or opening a pull request.
 ---
 # File PR
 
-Before filing, check whether a PR for this branch already exists. In a fork, open the PR against the fork (`--repo` with the `origin` repo) unless I asked for an upstream PR. Review the diff against the base branch to make sure its contents match the goal.
+Before filing, check whether a PR for this branch already exists. In a fork, open the PR against the fork (`gh pr create --repo` with the `origin` repo) unless I asked for an upstream PR. `pull_request_create` can target upstream, so use it only when `gh repo set-default --view` shows the intended repo. Review the diff against the base branch to make sure its contents match the goal.
 
 1. Branch: name the branch after the change's final scope, without prefixes such as `feat/` or `codex/` (e.g. `fix-login-redirect`). Create or rename a branch when the current name doesn't fit, unless the calling skill chose it. Before opening, rebase an unpushed branch onto the latest default branch, unless the calling skill forbids rebasing.
 2. Title: use a semantic commit message style title. Prefer a concise, human-readable title that explains why the change matters, but somebody should also be able to get all the new user-facing changes from it.
