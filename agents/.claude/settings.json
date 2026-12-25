@@ -50,5 +50,6 @@
       "effortLevel": "high"
     }
   },
-  "cleanupPeriodDays": 200
+  "cleanupPeriodDays": 200,
+  "autoCompactWindow": 333000
 }
