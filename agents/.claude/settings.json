@@ -49,5 +49,6 @@
     "claude-opus-5-5": {
       "effortLevel": "high"
     }
-  }
+  },
+  "cleanupPeriodDays": 200
 }
