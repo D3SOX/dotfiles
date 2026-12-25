@@ -56,6 +56,8 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 
 ## Commands
 
+- Put independent reads, searches, and status checks into one message or one command instead of running them one by one. Every extra call re-reads the whole conversation, which uses up my weekly limit.
+
 ### Validation
 
 - Validate with checking commands like `bun run typecheck`, `bun run lint`, and tests. Don't run builds just to check that code compiles; build when tests, a reproduction, device or lab testing, or proof of a change needs the artifact.
