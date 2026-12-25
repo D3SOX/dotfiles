@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Runs a heavy command (build, test suite, full lint) in one of a few
 # machine-wide slots, first come, first served, so agents working at the same
-# time don't overload the machine.
+# time don't overload the machine. Quick commands have their own slots and a time
+# limit, so they never wait for the long ones.
 set -uo pipefail
 
 usage() {
-  echo 'Usage: heavy COMMAND [ARGUMENT...] | heavy --status' >&2
+  echo 'Usage: heavy [--quick] COMMAND [ARGUMENT...] | heavy --status' >&2
   exit 2
 }
 [[ $# -gt 0 ]] || usage
@@ -17,11 +18,11 @@ mkdir -p "$dir"
 
 if [[ $1 == --status ]]; then
   [[ $# -eq 1 ]] || usage
-  echo "$slots slots"
+  echo "$slots slots, $slots more for --quick"
   lslocks -n -o PID,MODE,PATH | while read -r pid _ path; do
     case $path in
-      "$dir"/slot-*) state=running ;;
-      "$dir"/queue) state=waiting ;;
+      "$dir"/*slot-*) state=running ;;
+      "$dir"/*queue) state=waiting ;;
       *) continue ;;
     esac
     # Queued jobs wait in a flock child.
@@ -30,26 +31,39 @@ if [[ $1 == --status ]]; then
   done
   exit 0
 fi
-[[ $1 != -* ]] || usage
+lane=''
+if [[ $1 == --quick ]]; then
+  lane=quick- limit=120
+  shift
+fi
+[[ $# -gt 0 && $1 != -* ]] || usage
 
 # Commands started by a heavy command share its slot.
 [[ -z ${HEAVY_SLOT-} ]] || exec env -- "$@"
 
+announced=0
+announce_wait() {
+  ((announced++)) && return
+  echo 'heavy: waiting in the queue for a free slot (see heavy --status)' >&2
+  [[ $lane ]] || echo 'heavy: use heavy --quick for commands that finish within 2 minutes' >&2
+}
+
 # Only the holder of the queue lock looks for a slot. The kernel hands that lock
 # to the longest waiting process.
 start=$SECONDS
-exec 8>>"$dir/queue"
+exec 8>>"$dir/${lane}queue"
 flock -n 8 || {
-  echo 'heavy: waiting in the queue for a free slot (see heavy --status)' >&2
+  announce_wait
   flock 8
 }
 until
   for ((slot = 1; slot <= slots; slot++)); do
-    exec 9>>"$dir/slot-$slot"
+    exec 9>>"$dir/${lane}slot-$slot"
     flock -n 9 && break
   done
   ((slot <= slots))
 do
+  announce_wait
   sleep 1 8>&- 9>&-
 done
 exec 8>&-
@@ -57,7 +71,8 @@ exec 8>&-
 
 # Keep the lock in this process only. Daemons that the command leaves behind,
 # such as Gradle's, would otherwise keep the slot.
-HEAVY_SLOT=$slot env -- "$@" <&0 9>&- &
+start=$SECONDS
+HEAVY_SLOT=$slot ${lane:+timeout -k 10 "$limit"} env -- "$@" <&0 9>&- &
 child=$!
 trap 'kill -TERM "$child" 2>/dev/null' TERM INT HUP
 wait "$child"
@@ -67,4 +82,6 @@ while kill -0 "$child" 2>/dev/null; do
   wait "$child"
   status=$?
 done
+[[ -z $lane ]] || ((SECONDS - start < limit)) ||
+  echo "heavy: stopped after the $limit s limit of --quick, run it again without --quick" >&2
 exit "$status"
