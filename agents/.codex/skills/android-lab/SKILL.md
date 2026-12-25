@@ -67,7 +67,7 @@ After taking the AVD lock (and a port lock outside the table's fixed ports), sta
 /home/nico/.codex/skills/android-lab/scripts/start-emulator.sh android_api35 5556
 ```
 
-Wait for `EMULATOR_BOOTED serial=emulator-PORT`. If the launcher exits first, the emulator died; read its output. The launcher forces `-gpu swangle` and relaunches the emulator when it crashes during boot, printing a `relaunching` line and the marker again. Never launch emulators another way or change the GPU mode; the script's comments explain why. Stop with `adb -s emulator-PORT emu kill` and wait for the launcher to exit; a 139 from that kill is harmless. Reuse a running emulator only while holding its lock, and never boot shared AVDs with `-wipe-data`.
+Wait for `EMULATOR_BOOTED serial=emulator-PORT`. If the launcher exits first, the emulator died; read its output. The launcher renders on the GPU, or in software when it finds no accelerated display, and relaunches the emulator when it crashes during boot, printing a `relaunching` line and the marker again. Pass `swangle` as a third argument only to reproduce CI, which renders in software. Never launch emulators another way; the script's comments explain why. Stop with `adb -s emulator-PORT emu kill` and wait for the launcher to exit; a 139 from that kill is harmless. Reuse a running emulator only while holding its lock, and never boot shared AVDs with `-wipe-data`.
 
 Emulator quirks: `FLAG_SECURE` screens (some app settings, the system unlock prompt) capture as black, and the notification-permission prompt returns after a reinstall.
 
@@ -89,7 +89,7 @@ Do not count native-only tests as renderer coverage, or add app compatibility co
 When every suitable emulator is locked, create a temporary clone: a fresh AVD from the same system image and hardware profile. Never copy a running AVD's data or touch the occupied source.
 
 1. Pick a unique name such as `android_api35_<task>` and lock it before creating it. Check disk space and memory.
-2. Create it with the emulator SDK's `cmdline-tools/latest/bin/avdmanager create avd --name "$AVD_NAME" --package 'system-images;android-35;google_apis;x86_64' --device pixel`, with `ANDROID_AVD_HOME` set. Answer `no` to the custom hardware prompt, and never use `--force`. Set `hw.gpu.enabled = yes` and `hw.gpu.mode = swangle` in its `config.ini`.
+2. Create it with the emulator SDK's `cmdline-tools/latest/bin/avdmanager create avd --name "$AVD_NAME" --package 'system-images;android-35;google_apis;x86_64' --device pixel`, with `ANDROID_AVD_HOME` set. Answer `no` to the custom hardware prompt, and never use `--force`. Set `hw.gpu.enabled = yes` in its `config.ini`.
 3. Lock a free even console port from 5560–5682 with `port-PORT`, check that it and the next port are unused, and start the clone with the launcher. Verify `adb -s emulator-PORT emu avd name` and the API level before installing.
 4. When finished, stop it, wait for the launcher to exit, run `avdmanager delete avd --name "$AVD_NAME"`, then release both locks.
 
