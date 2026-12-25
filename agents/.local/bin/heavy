@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Runs a heavy command (build, test suite, full lint) in one of a few
+# machine-wide slots, first come, first served, so agents working at the same
+# time don't overload the machine.
+set -uo pipefail
+
+usage() {
+  echo 'Usage: heavy COMMAND [ARGUMENT...] | heavy --status' >&2
+  exit 2
+}
+[[ $# -gt 0 ]] || usage
+
+slots=$(($(nproc --all) / 8))
+((slots)) || slots=1
+dir=${XDG_RUNTIME_DIR:-/run/user/$UID}/heavy
+mkdir -p "$dir"
+
+if [[ $1 == --status ]]; then
+  [[ $# -eq 1 ]] || usage
+  echo "$slots slots"
+  lslocks -n -o PID,MODE,PATH | while read -r pid _ path; do
+    case $path in
+      "$dir"/slot-*) state=running ;;
+      "$dir"/queue) state=waiting ;;
+      *) continue ;;
+    esac
+    # Queued jobs wait in a flock child.
+    [[ $(ps -o comm= -p "$pid") != flock ]] || pid=$(ps -o ppid= -p "$pid" | xargs)
+    echo "$state pid=$pid age=$(ps -o etime= -p "$pid" | xargs) cwd=$(readlink "/proc/$pid/cwd") $(ps -ww -o args= -p "$pid" | cut -d ' ' -f 3- | cut -c 1-160)"
+  done
+  exit 0
+fi
+[[ $1 != -* ]] || usage
+
+# Commands started by a heavy command share its slot.
+[[ -z ${HEAVY_SLOT-} ]] || exec env -- "$@"
+
+# Only the holder of the queue lock looks for a slot. The kernel hands that lock
+# to the longest waiting process.
+start=$SECONDS
+exec 8>>"$dir/queue"
+flock -n 8 || {
+  echo 'heavy: waiting in the queue for a free slot (see heavy --status)' >&2
+  flock 8
+}
+until
+  for ((slot = 1; slot <= slots; slot++)); do
+    exec 9>>"$dir/slot-$slot"
+    flock -n 9 && break
+  done
+  ((slot <= slots))
+do
+  sleep 1 8>&- 9>&-
+done
+exec 8>&-
+((SECONDS - start < 2)) || echo "heavy: started after $((SECONDS - start)) s in the queue" >&2
+
+# Keep the lock in this process only. Daemons that the command leaves behind,
+# such as Gradle's, would otherwise keep the slot.
+HEAVY_SLOT=$slot env -- "$@" <&0 9>&- &
+child=$!
+trap 'kill -TERM "$child" 2>/dev/null' TERM INT HUP
+wait "$child"
+status=$?
+# A trapped signal ends wait early, so wait again for the command itself.
+while kill -0 "$child" 2>/dev/null; do
+  wait "$child"
+  status=$?
+done
+exit "$status"

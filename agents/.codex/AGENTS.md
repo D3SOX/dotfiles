@@ -66,7 +66,8 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 
 ### Shared machine
 
-- Many agents run on this machine at once. Before heavy work (builds, emulators, VMs, test suites, or resuming or spawning several agents), check load and free memory. If load is above the core count or memory is tight, reduce workers or run heavy jobs one at a time.
+- Many agents run on this machine at once. Run heavy commands (builds, Gradle, test suites, full lint or type checks) through `heavy`, as in `heavy rtk pnpm run lint`: it queues them for a few machine-wide slots, so don't wait for load to drop yourself. Queueing counts toward your tool's timeout, so run long ones in the background. Keep long-lived processes (dev servers, watchers, emulators) out of it.
+- Before starting emulators or VMs, or resuming or spawning several agents, check load and free memory, and start fewer if load is above the core count or memory is tight.
 - Only stop processes you started, by PID. Never pattern-kill shared tools (e.g. `pkill webpack`), since that can stop other sessions' work.
 
 ### Waiting
