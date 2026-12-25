@@ -56,7 +56,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 
 ## Commands
 
-- Put independent reads, searches, and status checks into one message or one command instead of running them one by one. Every extra call re-reads the whole conversation, which uses up my weekly limit.
+- Put independent reads, searches, and status checks into one message or one command instead of running them one by one.
 
 ### Validation
 
