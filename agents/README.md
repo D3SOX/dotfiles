@@ -24,7 +24,7 @@ Skills live in `.codex/skills`. Claude Code finds them through `.claude/skills`,
 
 ## Context limit
 
-`autoCompactWindow` in `.claude/settings.json` makes Claude Code compact a conversation at about 300,000 tokens. It compacts 33,000 tokens before the window is full, so the value is 333000.
+`autoCompactWindow` in `.claude/settings.json` makes Claude Code compact a conversation at about 500,000 tokens. It compacts 33,000 tokens before the window is full, so the value is 533000.
 
 ## Cleanup jobs
 
