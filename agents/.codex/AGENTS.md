@@ -67,7 +67,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 ### Shared machine
 
 - Many agents run on this machine at once. Run checks that take seconds (a few test files, lint on changed files) directly. Run heavy commands through `heavy`, which queues them for a few machine-wide slots, so don't wait for load to drop yourself:
-  - Use `heavy --quick`, as in `heavy --quick rtk pnpm run lint`, for commands that finish within 2 minutes, such as most full lint, type check, and unit test runs. It has its own slots and stops the command after 2 minutes.
+  - Use `heavy --quick`, as in `heavy --quick rtk pnpm run lint`, for commands that normally take under 2 minutes, such as most full lint, type check, and unit test runs. It has its own slots and stops the command after 5 minutes.
   - Use plain `heavy` for builds, Gradle, e2e suites, and anything longer.
   - Wrap each command on its own, not a script that runs several or waits for something, since that keeps the slot from others.
   - Queueing counts toward your tool's timeout, so run long ones in the background.

@@ -33,7 +33,8 @@ if [[ $1 == --status ]]; then
 fi
 lane=''
 if [[ $1 == --quick ]]; then
-  lane=quick- limit=120
+  # Well above the 2 minutes, since a busy machine slows commands down.
+  lane=quick- limit=300
   shift
 fi
 [[ $# -gt 0 && $1 != -* ]] || usage
@@ -45,7 +46,7 @@ announced=0
 announce_wait() {
   ((announced++)) && return
   echo 'heavy: waiting in the queue for a free slot (see heavy --status)' >&2
-  [[ $lane ]] || echo 'heavy: use heavy --quick for commands that finish within 2 minutes' >&2
+  [[ $lane ]] || echo 'heavy: use heavy --quick for commands that normally take under 2 minutes' >&2
 }
 
 # Only the holder of the queue lock looks for a slot. The kernel hands that lock
