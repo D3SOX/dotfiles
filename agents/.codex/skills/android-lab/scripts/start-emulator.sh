@@ -2,8 +2,16 @@
 set -euo pipefail
 
 # The caller holds the device lock and, for nonbaseline AVDs, the port lock.
+# The emulator discards everything written to the AVD when it stops, so no task
+# inherits another's PIN, settings or apps. A guest reboot keeps the state.
+# --writable saves the changes instead.
+mode=(-read-only)
+if [[ ${1-} == --writable ]]; then
+  mode=()
+  shift
+fi
 if [[ $# -lt 2 || $# -gt 3 || ! $1 =~ ^[a-zA-Z0-9_-]+$ || ! $2 =~ ^[0-9]+$ || ! ${3-host} =~ ^(host|swangle)$ ]]; then
-  echo 'Usage: start-emulator.sh AVD_NAME CONSOLE_PORT [host|swangle]' >&2
+  echo 'Usage: start-emulator.sh [--writable] AVD_NAME CONSOLE_PORT [host|swangle]' >&2
   exit 2
 fi
 
@@ -30,25 +38,27 @@ echo "start-emulator.sh: rendering with -gpu $gpu"
 
 # Boot crashes: emulator 37.x's modem simulator (API 30+ images) has a data race
 # (ChannelMonitor) that segfaults up to a quarter of cold boots about 13 seconds
-# in; hw.gsmModem=no does not avoid it. The emulator removes bootcompleted.ini
-# at launch and recreates it once Android has booted, so relaunch only crashes
-# that happen before boot completes. A 139 after boot, including the frequent
-# harmless one during `adb emu kill`, goes to the caller.
+# in; hw.gsmModem=no does not avoid it. Relaunch only crashes that happen before
+# boot completes. A 139 after boot, including the frequent harmless one during
+# `adb emu kill`, goes to the caller.
 trap 'kill $(jobs -p) 2>/dev/null; wait; exit 143' INT TERM HUP
 for attempt in 1 2 3 4 5; do
   "$ANDROID_SDK_ROOT/emulator/emulator" \
     -avd "$1" -port "$2" -no-window -no-audio -no-boot-anim \
-    -gpu "$gpu" -no-snapshot &
+    -gpu "$gpu" -no-snapshot "${mode[@]}" &
   emulator=$!
+  booted=
   until [[ $(timeout 10 adb -s "$serial" shell getprop sys.boot_completed 2>/dev/null) == 1* ]]; do
     kill -0 "$emulator" 2>/dev/null || break
     sleep 2
   done
-  kill -0 "$emulator" 2>/dev/null && echo "EMULATOR_BOOTED serial=$serial"
+  if kill -0 "$emulator" 2>/dev/null; then
+    booted=1
+    echo "EMULATOR_BOOTED serial=$serial"
+  fi
   status=0
   wait "$emulator" || status=$?
-  if ((status != 139 || attempt == 5)) ||
-    [[ -e $ANDROID_AVD_HOME/$1.avd/bootcompleted.ini ]]; then
+  if [[ -n $booted ]] || ((status != 139 || attempt == 5)); then
     exit "$status"
   fi
   echo "start-emulator.sh: emulator segfaulted during boot; relaunching ($attempt/4)" >&2

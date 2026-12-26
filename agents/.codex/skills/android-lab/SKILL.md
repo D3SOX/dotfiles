@@ -67,7 +67,15 @@ After taking the AVD lock (and a port lock outside the table's fixed ports), sta
 /home/nico/.codex/skills/android-lab/scripts/start-emulator.sh android_api35 5556
 ```
 
-Wait for `EMULATOR_BOOTED serial=emulator-PORT`. If the launcher exits first, the emulator died; read its output. The launcher renders on the GPU, or in software when it finds no accelerated display, and relaunches the emulator when it crashes during boot, printing a `relaunching` line and the marker again. Pass `swangle` as a third argument only to reproduce CI, which renders in software. Never launch emulators another way; the script's comments explain why. Stop with `adb -s emulator-PORT emu kill` and wait for the launcher to exit; a 139 from that kill is harmless. Reuse a running emulator only while holding its lock, and never boot shared AVDs with `-wipe-data`.
+Wait for `EMULATOR_BOOTED serial=emulator-PORT`. If the launcher exits first, the emulator died; read its output. The launcher renders on the GPU, or in software when it finds no accelerated display, and relaunches the emulator when it crashes during boot, printing a `relaunching` line and the marker again. Pass `swangle` as the last argument only to reproduce CI, which renders in software. Never launch emulators another way; the script's comments explain why.
+
+Stopping an emulator discards everything the session changed, including installed apps, settings and a screen lock. So:
+
+- Install your app and set up its test data in every session. Test restarts with `adb reboot`, which keeps the state, not by stopping the emulator.
+- Always stop it before releasing its lock, with `adb -s emulator-PORT emu kill`, and wait for the launcher to exit; a 139 from that kill is harmless.
+- If you take over a running emulator, or find a PIN, setting or app you didn't put there, stop it and start it again instead of working around it.
+- If leftovers survive that, they are saved in the AVD. Tell the user; never boot shared AVDs with `-wipe-data` unasked.
+- `--writable` as the first argument saves changes for good. Use it on shared AVDs only when the user asked to change them, such as for a WebView update.
 
 Emulator quirks: `FLAG_SECURE` screens (some app settings, the system unlock prompt) capture as black, and the notification-permission prompt returns after a reinstall.
 
@@ -75,7 +83,7 @@ Emulator quirks: `FLAG_SECURE` screens (some app settings, the system unlock pro
 
 Check the module's effective `minSdk`, including variant overrides, and test on an image with that API level. If it is not installed, report the coverage gap rather than substituting another level. Verify `ro.build.version.sdk` and `ro.build.version.release` first, and report the OS and WebView versions you tested.
 
-The factory API 26 image ships WebView 69. `android_api26` has Chrome 119.0.6045.193 as its WebView provider instead, which survives restarts but not `-wipe-data`. Fresh API 26 clones need it before renderer tests:
+The factory API 26 image ships WebView 69. `android_api26` has Chrome 119.0.6045.193 as its WebView provider instead, which `-wipe-data` removes. Fresh API 26 clones need it before renderer tests:
 
 ```bash
 adb -s SERIAL install -r '/home/nico/.codex/skills/android-lab/assets/com.android.chrome_119.0.6045.193-604519327_minAPI24_maxAPI28(x86,x86_64)(nodpi)_apkmirror.com.apk'
