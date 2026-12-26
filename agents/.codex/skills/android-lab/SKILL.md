@@ -57,7 +57,8 @@ AVD home: /run/media/nico/200GB_DATA/android-emulator-avds
 | `android_api26` | 26 (8.0) | 5558 | Chrome 119 WebView installed |
 | `android_api35` | 35 | 5556 | |
 | `android_api35_tablet` | 35 | free one from 5560–5682 | Boots in landscape |
-| `android_api37` | 37 | free one from 5560–5682 | Newest WebView |
+| `android_api37` | 37 | free one from 5560–5682 | WebView 145 |
+| `google_tv_api36` | 36 | free one from 5560–5682 | Google TV, 1080p; WebView 159, the newest |
 
 Other AVDs may belong to a task; leave them alone. List AVDs with `emulator -list-avds` (with `ANDROID_AVD_HOME` set) and installed images under `$SDK/system-images` rather than assuming them.
 
