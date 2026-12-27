@@ -38,6 +38,7 @@ the user explicitly asked to post verbatim without attribution.
 
 Write the comment itself in a direct style:
 
+- Write in the first person singular ("I fixed this"), never "we" or "our".
 - Lead with the conclusion.
 - Cite the relevant code, behavior, check, or reproduction.
 - Keep it concise and avoid filler or status narration.
