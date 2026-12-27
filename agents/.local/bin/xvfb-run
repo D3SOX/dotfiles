@@ -1,0 +1,3 @@
+#!/bin/sh
+# A private X display must not reach the real Wayland desktop.
+exec env -u WAYLAND_DISPLAY XDG_SESSION_TYPE=x11 /usr/bin/xvfb-run "$@"

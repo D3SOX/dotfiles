@@ -78,7 +78,9 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 ### Waiting
 
 - Wait for the actual event, not for a guessed number of seconds. Block on the process or event itself (`wait`, a tool's own wait/watch flag, harness background-task notifications), or poll a concrete readiness check (status command, health endpoint, open port, file) in a bounded loop. Never use a fixed `sleep N` to mean "it's probably done by now".
-- `sleep` is fine as the short interval inside such a poll loop or to keep a process alive (e.g. a lock holder). `timeout` is fine for bounding commands that may hang.
+- `sleep` is fine as the short interval inside such a poll loop or to keep a process alive (e.g. a lock holder).
+- Give every background command that should finish a time limit, e.g. with `timeout` (after `heavy`, so queueing doesn't count). If it makes no progress for 5 minutes, find out what it is blocked on (stack dump, child processes, open desktop prompts) instead of waiting on. If it is a desktop prompt, ask me to answer it, or avoid the prompt when `~/.config/agents/remote` exists.
+- When a hang or failure comes from the repo or the machine rather than your task, fix the cause or tell me. Don't only work around it for your own run.
 - After you push or merge to the default branch, or start a release or nightly, watch the runs it triggers until they finish. Fix failures your change caused and flaky tests, rerun what you can't fix, and report the rest, including runs that are stuck or awaiting approval. Don't move tags, delete releases, or publish drafts unasked. A release is done when its workflow has published it, not when the tag is pushed.
 
 ### Output filtering
