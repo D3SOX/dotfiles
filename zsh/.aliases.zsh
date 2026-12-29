@@ -44,6 +44,10 @@ alias reboot-windows="sudo grub-reboot 'Windows Boot Manager (on /dev/nvme1n1p1)
 alias update-grub="sudo grub-mkconfig -o /boot/grub/grub.cfg"
 alias flatpak=rpak
 
+# Remote desktop on this machine: off by default and only reachable through an SSH tunnel (KRDC opens it)
+alias rdp-on="systemctl --user start app-org.kde.krdpserver"
+alias rdp-off="systemctl --user stop app-org.kde.krdpserver"
+
 # Forward remote services to localhost, optionally remapping a single local port.
 ssh-portforward() {
     local ssh_host remote_ports remote_port local_port
