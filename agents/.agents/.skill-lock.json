@@ -29,16 +29,6 @@
       "pluginName": "example-skills",
       "installedAt": "2026-10-14T20:32:23.883Z",
       "updatedAt": "2026-10-14T20:32:23.883Z"
-    },
-    "crowdin-api-client": {
-      "source": "crowdin/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/crowdin/skills.git",
-      "commit": "28e444b8b5e2c4b4c286c9ff4a2fcc13b266f790",
-      "skillPath": "skills/crowdin-api-client/SKILL.md",
-      "skillFolderHash": "bd50e1448bd9ddab08c614777d865ca008f9e9c1",
-      "installedAt": "2026-12-04T10:10:25.728Z",
-      "updatedAt": "2026-12-04T10:10:25.728Z"
     }
   },
   "dismissed": {
