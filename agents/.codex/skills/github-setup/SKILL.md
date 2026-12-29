@@ -5,7 +5,7 @@ description: Use when creating a GitHub repository, adding or editing GitHub Act
 
 # GitHub setup
 
-- New repositories: disable Projects and Wiki, add relevant topics, and watch the repo for all activity on my account (`gh api -X PUT repos/<owner>/<repo>/subscription -F subscribed=true`).
+- New repositories: disable Projects and Wiki, enable automatic deletion of head branches, add relevant topics, and watch the repo for all activity on my account (`gh api -X PUT repos/<owner>/<repo>/subscription -F subscribed=true`).
 - Actions: verify the latest release and pin each action to its full commit SHA with a version comment, e.g. `uses: owner/action@<full-commit-sha> # v1.0.0`.
 - Releases: do not generate or upload separate checksum files (e.g. `SHA256SUMS`).
 - Dependabot: configure `.github/dependabot.yml` for GitHub Actions and every supported package ecosystem and dependency directory the project uses, with a recurring schedule. Keep existing coverage when extending it, and report ecosystems Dependabot does not support.
