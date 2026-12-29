@@ -53,6 +53,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 
 - For pull requests, use T3 Code's tools when you have them. Otherwise use the gh CLI for GitHub and the glab CLI for GitLab, never curl or similar.
 - When interacting with Cloudflare, use the cf CLI unless the project has a Wrangler configuration file.
+- From `nico-pc`, `ssh nico-laptop` logs in as the restricted user `agent`, which can't read my home there or use sudo. That is intended, so don't look for a way around it. When something needs my account or root on the laptop, give me one command to paste into a terminal there and say what it does.
 - When website access or browser automation fails through the preferred tool, retry with `agent-browser` before concluding that the page is unavailable.
 
 ## Commands
