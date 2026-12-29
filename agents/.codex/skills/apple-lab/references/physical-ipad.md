@@ -18,7 +18,7 @@ Last verified 2026-09-28:
 - Developer Mode, signing-identity trust and Safari Web Inspector were enabled. Recheck only if relevant to an access failure.
 - Bluetooth headphones, a phone hotspot and another screen for QR codes were available. AirPlay and an external keyboard/trackpad were not; availability can change.
 
-The user signs and installs IPAs with `iloader` (AUR package `iloader-bin`) on the laptop. Put packages in `~/Downloads/apple-lab/` there and list only `*.ipa` files in it; the rest of `~/Downloads` is personal. iloader's logs in `~/.local/share/me.nabdev.iloader/logs` on the laptop show what it provisioned, such as App Groups. SideStore documentation is not evidence that SideStore was physically tested.
+The user signs and installs IPAs with `iloader` (AUR package `iloader-bin`) on the laptop. `ssh nico-laptop` logs in as the restricted user `agent`, which can't read the user's home. Put packages in its `~/Downloads/apple-lab/` and tell the user to open them from `/home/agent/Downloads/apple-lab/`. iloader's logs show what it provisioned, such as App Groups; they are in the user's own `~/.local/share/me.nabdev.iloader/logs`, so ask the user for the relevant lines. SideStore documentation is not evidence that SideStore was physically tested.
 
 Ask the user to install over the existing app using the same Apple account/settings, **without uninstalling**. Preserve app data and user downloads. Do not assume a free signing slot exists for a separate probe app. Replacing the normal app with a diagnostic probe needs explicit authorization and a prepared restore package.
 
