@@ -1,0 +1,11 @@
+[Unit]
+Description=Tell T3 Code threads about replies on GitHub issues
+After=t3code.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/issue-answers --poll
+TimeoutStartSec=300
+# Keep a start and finish line per run out of the journal.
+SyslogLevel=notice
+LogLevelMax=notice

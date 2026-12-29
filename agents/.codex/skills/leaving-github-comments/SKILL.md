@@ -48,6 +48,14 @@ Preview the final Markdown before posting so quoting and blank lines render as
 shown. After posting, verify that GitHub returned the comment or review URL.
 Resolve a review thread only after its response was posted successfully.
 
+## Waiting for answers
+
+After posting a comment on an issue that asks someone a question, run
+`issue-answers <issue-url>` if it is installed and you are in T3 Code. It wakes
+this thread when someone replies, so don't poll, schedule a check, or ask the
+user to tell you. Run `issue-answers --stop <issue-url>` once you need nothing
+more from them. PRs have `watch_pull_request` instead.
+
 ## Replying to review threads
 
 - Never start, create, submit, or leave a pending GitHub review when replying

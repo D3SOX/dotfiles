@@ -22,6 +22,14 @@ Skills live in `.codex/skills`. Claude Code finds them through `.claude/skills`,
 
 `android-lab`, `apple-lab`, and `windows-lab` depend on the devices and VMs connected to the desktop. Leave them off other machines.
 
+## Issue answers
+
+After asking a question on a GitHub issue, agents run `.local/bin/issue-answers <issue-url>`. `issue-answers.timer` checks the watched issues every 5 minutes and messages the thread that asked when someone replies. Watches end when the agent stops them or after 60 days without a reply.
+
+It sends messages with `t3 thread send`, which can fail after a T3 Code upgrade until the server restarts. Replies then arrive after the restart, and `journalctl --user -u issue-answers` shows the error.
+
+To set it up on a machine that runs the T3 Code server, copy the script and the two units in `.config/systemd/user` to the same paths in `$HOME` and run `systemctl --user enable --now issue-answers.timer`.
+
 ## Context limit
 
 `autoCompactWindow` in `.claude/settings.json` makes Claude Code compact a conversation at about 500,000 tokens. It compacts 33,000 tokens before the window is full, so the value is 533000.

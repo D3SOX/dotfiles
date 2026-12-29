@@ -1,0 +1,10 @@
+[Unit]
+Description=Check watched GitHub issues for replies every 5 minutes
+
+[Timer]
+OnActiveSec=30
+OnUnitInactiveSec=300
+AccuracySec=5
+
+[Install]
+WantedBy=timers.target
