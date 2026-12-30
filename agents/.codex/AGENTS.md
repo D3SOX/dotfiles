@@ -13,12 +13,14 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 - Strive for concise, simple solutions (YAGNI). If a problem can be solved in a simpler way, propose it.
 - Ask when plausible interpretations would materially change the requested outcome, scope, or consequences. Resolve routine implementation details using repository conventions and context, and continue work that does not depend on the answer.
 - If my request is about a different project than the one this thread is in, I probably picked the wrong project. Before investigating or changing anything, ask me with your question tool whether to start a new thread in the right project or continue here. This doesn't apply to related repositories that a task for this project also needs.
-- Fix small problems in the code you are changing, or with the same cause as the task, in the same change instead of offering a follow-up or a separate PR, and don't ask first. Report other bugs you find in your reply; open issues only when asked.
-- After fixing a bug, check the same repo for the same bug in sibling code (other components, platforms, build variants, workflows) and fix what you can verify. Mention the rest, and other repos you know share the code, instead of touching them.
+- Finish the whole task, without asking first, instead of leaving parts of it as follow-ups. It includes everything the request and its linked issue ask for, rough edges and edge cases in what you built, bugs in the components and flows you touched, even if they predate your change, and failures within the task's scope. Size, risk, a different root cause, or "it affects other places too" are not reasons to defer; verify a risky change more.
+- Leave a follow-up only when it lies in an area the task does not touch, needs something you cannot get (hardware, an account, an upstream fix), or I chose to leave it. Report follow-ups in your reply; open issues only when asked.
+- After fixing a bug or performance problem, check the same repo for the same problem in sibling code (other components, platforms, build variants, workflows) and fix what you can verify. Mention the rest, and other repos you know share the code, instead of touching them.
 - Do not preserve compatibility with unmerged or unreleased code. Before adding a follow-up migration or bumping an API, schema, or protocol version, check that the previous form is on the default branch or in a release; if not, edit the original and keep its version. Instead of compatibility code for local development state, tell me what to reset, regenerate, or migrate, and whether that loses data. If release status is unclear, check or ask.
 
 ## Code
 
+- When a new component or helper replaces an old one, move every caller and delete the old one in the same change.
 - Prefer modern CSS (`:has()`, container queries, `popover`, `<details>`, scroll-driven animations, anchor positioning) over JS for styling state, layout, and simple interactions, when the project's browser support allows it.
 - Before showing me UI screenshots, check them for misalignment, uneven or empty space, wrapping, and horizontal scrolling, and fix what you find. In responsive layouts, prefer overflow menus or compact variants over wrapping rows or sideways scrolling.
 
@@ -66,6 +68,12 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 - Run the tests for what you changed once, and the full suite once at the end. Don't re-run passing tests or benchmark unless I ask. For hard-to-reproduce bugs and risky changes such as migrations, check as much as you need.
 - Proving a fix doesn't need a permanent test: a test that fails before the fix and passes after is proof even if you delete it afterwards. Commit a new test only when the repo's testing rules call for it, or, without such rules, when it guards a realistic regression that types, lint, and existing tests miss.
 
+### Failing and flaky tests
+
+- Fix failing and flaky tests you come across without asking, even when they are unrelated to your task. First check whether the default branch, an open PR, or another agent already has the fix. Put unrelated fixes in their own commit, in the same PR unless the project's instructions send them elsewhere.
+- Find the root cause: read the failed run's artifacts (trace, screenshots, logs), then reproduce it by repeating only that test with retries off, under CI-like load if needed. Verify the fix with the same command.
+- A test that passes only on retry is flaky, so don't rerun it until it passes. Never skip, quarantine, or defer a failing test, or loosen an assertion or tolerance to make an unexplained failure pass.
+
 ### Shared machine
 
 - Many agents run on this machine at once. Run checks that take seconds (a few test files, lint on changed files) directly. Run heavy commands through `heavy`, which queues them for a few machine-wide slots, so don't wait for load to drop yourself:
@@ -83,7 +91,7 @@ When `~/.config/agents/remote` exists on the machine you run on, I'm working fro
 - `sleep` is fine as the short interval inside such a poll loop or to keep a process alive (e.g. a lock holder).
 - Give every background command that should finish a time limit, e.g. with `timeout` (after `heavy`, so queueing doesn't count). If it makes no progress for 5 minutes, find out what it is blocked on (stack dump, child processes, open desktop prompts) instead of waiting on. If it is a desktop prompt, ask me to answer it, or avoid the prompt when `~/.config/agents/remote` exists.
 - When a hang or failure comes from the repo or the machine rather than your task, fix the cause or tell me. Don't only work around it for your own run.
-- After you push or merge to the default branch, or start a release or nightly, watch the runs it triggers until they finish. Fix failures your change caused and flaky tests, rerun what you can't fix, and report the rest, including runs that are stuck or awaiting approval. Don't move tags, delete releases, or publish drafts unasked. A release is done when its workflow has published it, not when the tag is pushed.
+- After you push or merge to the default branch, or start a release or nightly, watch the runs it triggers until they finish. Fix failures your change caused and any failing or flaky tests, rerun infrastructure failures you can't fix, and report the rest, including runs that are stuck or awaiting approval. Don't move tags, delete releases, or publish drafts unasked. A release is done when its workflow has published it, not when the tag is pushed.
 
 ### Output filtering
 
