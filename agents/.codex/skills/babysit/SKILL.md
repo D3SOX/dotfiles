@@ -24,7 +24,6 @@ Rules:
 - Keep the PR within the user's original goal: address real shortcomings, avoid scope creep. Prove each fix before pushing, and add a test for a finding only when it meets the bar for permanent tests in your instructions.
 - Bundle follow-up changes and review fixes into one push when review bots are not rate-limited. Before pushing, check for a new bot review and include its fixes.
 - Only the thread that owns the PR watches it. Delegated children (Sol rounds, reviewers, any `delegate_task` child) never call `watch_pull_request`.
-- Back up the watch with a timer, since it can miss an event or wait for one that never comes. When you start `watch_pull_request`, also create a `schedule_task` on this thread with a 2-hour interval. Its prompt: read the PR's required checks, reviews, unresolved threads, and conflicts from the host, handle whatever the watch missed, and delete this task if the PR is merged, closed, or no longer watched. Delete the task with `delete_scheduled_task` when you merge or call `unwatch_pull_request`.
 - If a required check still doesn't exist on the head commit 30 minutes after a push, GitHub never started it: push an empty commit to trigger it.
 - A pending bot review, approval, or rate limit is no reason to stop watching or hand the PR back.
 - Outside T3 Code, wait for checks with `gh pr checks <n> --watch` in the background.
