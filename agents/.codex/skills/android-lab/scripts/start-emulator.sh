@@ -22,6 +22,14 @@ export ANDROID_HOME=$ANDROID_SDK_ROOT
 export ANDROID_AVD_HOME=/run/media/nico/200GB_DATA/android-emulator-avds
 serial=emulator-$2
 
+# The emulator keeps the -read-only overlays, several GB, in ANDROID_TMP. It
+# ignores TMPDIR and defaults to /tmp, a tmpfs with a quota per user. It leaves
+# them behind when it crashes or is killed, so give each launch its own directory.
+# If this script is killed too, agent-run deletes the directory with TMPDIR.
+ANDROID_TMP=$(mktemp -d "${TMPDIR:-/var/tmp}/android-emulator.XXXXXXXX")
+export ANDROID_TMP
+trap 'rm -rf "$ANDROID_TMP"' EXIT
+
 # Graphics: host renders on the GPU, with a small fraction of the CPU time that
 # software rendering takes. Even without a window it needs an X display with
 # hardware acceleration, so fall back to software rendering without one. Emulator
