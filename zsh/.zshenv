@@ -55,3 +55,5 @@ export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$UID}/podman/podman.sock
 # Agent shells (started via agent-run): pass unmatched globs through and split
 # unquoted variables like bash, since agents write bash-style commands.
 [[ -n $AGENT_RUN && ! -o interactive ]] && setopt no_nomatch sh_word_split
+# Keep their here-documents out of /tmp, which fails once its quota is used up.
+[[ -n $AGENT_RUN && -n $TMPDIR ]] && TMPPREFIX=$TMPDIR/zsh
